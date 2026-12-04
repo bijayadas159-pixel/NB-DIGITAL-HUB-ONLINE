@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="as">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123b70"><meta name="description" content="NB Digital Hub Online AI Cyber Cafe Management">
+<link rel="manifest" href="/manifest.webmanifest">
+<title>NB Digital Hub | Online AI Cyber Cafe</title>
+<style>
+:root{--navy:#123b70;--blue:#1769aa;--bg:#f3f6fb;--ink:#182333;--muted:#65748a;--line:#dce4ef}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px system-ui,"Noto Sans",Arial;color:var(--ink)}
+header{background:var(--navy);color:white;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
+.brand{font-weight:800;letter-spacing:.3px}.sub{font-size:12px;opacity:.8}button,.btn{border:0;background:var(--blue);color:white;padding:10px 14px;border-radius:8px;cursor:pointer;font-weight:650}button.secondary{background:#e8eef7;color:#183a63}button.danger{background:#a83232}
+.shell{display:grid;grid-template-columns:230px 1fr;min-height:calc(100vh - 62px)}nav{background:white;border-right:1px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:6px}
+nav button{background:transparent;color:#33445a;text-align:left;font-weight:600}nav button.active,nav button:hover{background:#eaf2fc;color:var(--navy)}
+main{padding:22px;max-width:1300px;width:100%;margin:auto}.page{display:none}.page.active{display:block}
+h1{font-size:24px;margin:0 0 6px}h2{font-size:19px;margin:0 0 14px}.muted{color:var(--muted);font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin:18px 0}.card,.panel{background:white;border:1px solid var(--line);border-radius:13px;padding:16px}.metric{font-size:25px;font-weight:800;margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+label{display:block;font-size:13px;font-weight:650;margin:10px 0 5px}input,select,textarea{width:100%;padding:10px;border:1px solid #cbd6e4;border-radius:8px;background:white;font:inherit}textarea{min-height:90px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.tablewrap{overflow:auto;margin-top:12px}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);font-size:13px}th{background:#f6f8fb}
+.status{padding:4px 8px;border-radius:20px;background:#edf2f8;font-size:12px}
+.notice{background:#fff7df;border:1px solid #f0dda5;padding:12px;border-radius:9px;font-size:13px;margin:12px 0}
+#authPanel{max-width:480px;margin:35px auto}.hidden{display:none!important}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+@media(max-width:760px){.shell{display:block}nav{position:sticky;top:62px;z-index:4;flex-direction:row;overflow:auto;border-right:0;border-bottom:1px solid var(--line);padding:7px}nav button{white-space:nowrap;padding:9px}main{padding:14px}header{padding:12px}.brand{font-size:14px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">NB DIGITAL HUB</div><div class="sub">Online AI Cyber Cafe Management</div></div><div class="row" style="flex:0 0 auto"><span id="connection" class="sub">Checking...</span><button id="logoutBtn" class="secondary hidden">Logout</button></div></header>
+<div id="authPanel" class="panel">
+<h2>Shop Login / Sign in</h2><p class="muted">Cloud mode-ত একেটা account-ৰে Computer আৰু Mobile-ৰ পৰা লগইন কৰক।</p>
+<label>Email</label><input id="email" type="email" placeholder="shop@example.com">
+<label>Password</label><input id="password" type="password" placeholder="Password">
+<div class="row" style="margin-top:14px"><button id="loginBtn">Login</button><button id="signupBtn" class="secondary">Create account</button></div>
+<p id="authMsg" class="muted"></p>
+<div class="notice">Supabase config নিদিয়ালৈকে এই App Demo Mode-ত চলিব আৰু এই Device-তহে data থাকিব।</div>
+<button id="demoBtn" class="secondary">Continue in Demo Mode</button>
+</div>
+<div id="appShell" class="shell hidden">
+<nav>
+<button class="active" data-page="dashboard">Dashboard</button><button data-page="jobs">Customer Jobs</button>
+<button data-page="forms">Online Form Register</button><button data-page="printing">Printing Center</button>
+<button data-page="cash">Billing & Cashbook</button><button data-page="ai">AI Assistant</button>
+<button data-page="backup">Backup & Settings</button>
+</nav>
+<main>
+<section id="dashboard" class="page active">
+<h1>Dashboard</h1><p class="muted">NB Digital Hub-ৰ দৈনিক কাম-কাজ</p>
+<div class="cards"><div class="card">Total Jobs<div class="metric" id="mJobs">0</div></div><div class="card">Pending<div class="metric" id="mPending">0</div></div><div class="card">Delivered<div class="metric" id="mDelivered">0</div></div><div class="card">Income<div class="metric" id="mIncome">₹0</div></div></div>
+<div class="panel"><h2>Quick Start</h2><div class="row"><button onclick="showPage('jobs')">Add Customer Job</button><button onclick="showPage('forms')">New Online Form</button><button onclick="showPage('printing')">Printing Job</button></div></div>
+<div class="notice">Official Government portal-ত আবেদন গ্ৰাহকৰ সন্মতি লৈহে পূৰণ কৰিব। OTP, password, সম্পূৰ্ণ Aadhaar/PAN নম্বৰ এই App-ত নাৰাখিব।</div>
+</section>
+<section id="jobs" class="page"><h1>Customer Job Register</h1><div class="panel">
+<div class="grid"><div><label>Customer Name</label><input id="jName"></div><div><label>Mobile</label><input id="jPhone"></div><div><label>Service</label><select id="jService"><option>General Online Service</option><option>Job Application</option><option>Scholarship</option><option>Admission</option><option>Exam Form</option><option>PAN / Voter Service</option><option>Print / Scan</option><option>Photo / ID Card</option><option>Other</option></select></div><div><label>Charge (₹)</label><input id="jAmount" type="number" min="0" value="0"></div><div><label>Status</label><select id="jStatus"><option>Pending</option><option>Processing</option><option>Completed</option><option>Delivered</option></select></div></div>
+<label>Notes (sensitive numbers/password/OTP নিদিব)</label><textarea id="jNotes"></textarea><button onclick="addRecord('jobs','j')">Save Job</button></div>
+<div class="panel tablewrap"><table><thead><tr><th>Date</th><th>Customer</th><th>Phone</th><th>Service</th><th>Charge</th><th>Status</th><th>Update</th></tr></thead><tbody id="jobsTable"></tbody></table></div></section>
+<section id="forms" class="page"><h1>Online Form Fill-up Register</h1><div class="panel"><p class="muted">এইটো application work tracker। নিজে official website-ত গৈ form submit কৰিব লাগিব।</p>
+<div class="grid"><div><label>Customer</label><input id="fName"></div><div><label>Phone</label><input id="fPhone"></div><div><label>Form Type</label><select id="fType"><option>Job Application</option><option>Scholarship</option><option>Admission</option><option>Exam Form</option><option>Other</option></select></div><div><label>Portal / Department</label><input id="fPortal"></div><div><label>Last Date</label><input id="fDeadline" type="date"></div><div><label>Charge (₹)</label><input id="fAmount" type="number" value="0"></div></div><label>Checklist / Notes</label><textarea id="fNotes" placeholder="Required documents checklist; no passwords/OTP"></textarea><button onclick="addRecord('forms','f')">Save Form Job</button></div><div class="panel tablewrap"><table><thead><tr><th>Date</th><th>Customer</th><th>Type</th><th>Portal</th><th>Deadline</th><th>Status</th><th>Update</th></tr></thead><tbody id="formsTable"></tbody></table></div></section>
+<section id="printing" class="page"><h1>Printing Center</h1><div class="panel"><div class="grid"><div><label>Customer</label><input id="pName"></div><div><label>Mobile</label><input id="pPhone"></div><div><label>Service</label><select id="pService"><option>Black & White Print</option><option>Colour Print</option><option>Xerox / Photocopy</option><option>Scan</option><option>Lamination</option><option>Photo Print</option></select></div><div><label>Copies / Pages</label><input id="pQty" type="number" value="1" min="1"></div><div><label>Rate (₹)</label><input id="pRate" type="number" value="0" min="0"></div></div><label>Notes</label><input id="pNotes"><button style="margin-top:12px" onclick="addRecord('printing','p')">Save Printing Job</button></div><div class="panel tablewrap"><table><thead><tr><th>Date</th><th>Customer</th><th>Service</th><th>Qty</th><th>Total</th><th>Status</th><th>Update</th></tr></thead><tbody id="printingTable"></tbody></table></div></section>
+<section id="cash" class="page"><h1>Billing & Cashbook</h1><div class="panel"><div class="grid"><div><label>Type</label><select id="cType"><option>Income</option><option>Expense</option></select></div><div><label>Category</label><input id="cCategory" placeholder="Printing, recharge, electricity..."></div><div><label>Amount (₹)</label><input id="cAmount" type="number" min="0.01" step=".01"></div><div><label>Payment Mode</label><select id="cMode"><option>Cash</option><option>UPI</option><option>Card</option><option>Bank</option></select></div></div><button style="margin-top:12px" onclick="addCash()">Save Entry</button></div><div class="panel tablewrap"><table><thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Amount</th><th>Mode</th></tr></thead><tbody id="cashTable"></tbody></table></div></section>
+<section id="ai" class="page"><h1>AI Assistant</h1><div class="panel"><p class="muted">Customer service, Assamese/English/Hindi translation, document checklist আৰু form instructions-ৰ সহায় লওক। AI-এ official form submit নকৰে।</p><label>আপোনাৰ প্ৰশ্ন</label><textarea id="aiPrompt" placeholder="উদাহৰণ: Scholarship form-ৰ সাধাৰণ document checklist অসমীয়াত লিখা"></textarea><button onclick="askAI()">Ask AI</button><p id="aiStatus" class="muted"></p><div id="aiAnswer" style="white-space:pre-wrap;margin-top:12px"></div></div><div class="notice">AI API সংযোগ নকৰালৈকে AI Assistant সক্ৰিয় নহ'ব। API key কেৱল server environment-ত ৰাখিব; HTML-ত কেতিয়াও নিদিব।</div></section>
+<section id="backup" class="page"><h1>Backup & Settings</h1><div class="panel"><p>Local Demo Mode-ৰ data এই browser-ত থাকে। Cloud mode-ৰ data Supabase project-ত সংৰক্ষিত হয়।</p><button onclick="exportBackup()">Download JSON Backup</button><label>Restore JSON Backup</label><input id="restoreFile" type="file" accept="application/json"><button class="secondary" onclick="restoreBackup()">Restore</button><p id="backupMsg" class="muted"></p></div><div class="panel"><h2>Cloud Setup</h2><p class="muted">Supabase URL আৰু anon key-টো <code>config.js</code> ফাইলত ভৰাব লাগিব। SQL schema-টো Supabase SQL Editor-ত এবাৰ run কৰিব লাগিব।</p></div></section>
+</main></div><footer>NB Digital Hub · Online-ready responsive web app · Keep customer data secure</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/config.js"></script><script src="/app.js"></script>
+</body></html>

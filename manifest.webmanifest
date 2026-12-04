@@ -1,0 +1,9 @@
+{
+  "name": "NB Digital Hub Online AI Cyber Cafe",
+  "short_name": "NB Digital Hub",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f3f6fb",
+  "theme_color": "#123b70",
+  "icons": []
+}
